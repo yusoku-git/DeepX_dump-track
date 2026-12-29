@@ -1,0 +1,65 @@
+
+[1m===================== Model Information ======================[0m
+[1m Model File Path        : [1;36m/home/orangepi/Workspace/dx-all-suite/workspace/res/models/yolo26s.dxnn[0m
+[1m .dxnn Format Version   : [1;32mv8[0m
+[1m DX-COM Version         : [1;32mv2.3.0-rc.5[0m
+
+[1m Model Input Tensors:[0m
+  - [1;36mimages[0m
+
+[1m Model Output Tensors:[0m
+  - [1;36moutput0[0m
+
+[1m Model Memory Usage:[0m
+  - [1mTotal             : [1;35m151.61 MB (158,976,256 bytes)[0m
+  - [1mBuffers           : [1;35m141.36 MB (148,224,000 bytes)[0m
+  - [1mNPU Tasks Count   : [1;35m1[0m
+  - [1mBuffer Pool Size  : [1;35mx6[0m
+
+[1m================== Task Graph Information ====================[0m
+
+[1m-------------------- Task Dependencies -----------------------
+[0m
+  [1;36mnpu_0[0m [1;32m[NPU][0m[1;33m (model input)[0m
+  [90mnpu_0[90m -> [1;36mcpu_0[0m [1;34m[CPU][0m[1;33m (model output)[0m
+
+[1m---------------------- Task Details --------------------------[0m
+
+[1m[1;32mTask[0][0m: [1;36mnpu_0[0m [1;32m[NPU][0m[1;33m (model input)[0m
+  +- Dependencies: [] [90m->[0m [1;36mnpu_0[0m [90m->[0m [[1;36mcpu_0[0m]
+  +- Memory Usage (NPU Device)
+  |  +- Total        : [1m151.61 MB (158,976,256 bytes)[0m
+  |  +- Model        : 10.25 MB (10,752,256 bytes)
+  |  +- Buffers (x6) : 141.36 MB (148,224,000 bytes)
+  |     +- Input buffers  : 7.03 MB (7,372,800 bytes) [90m(1.17 MB (1,228,800 bytes) x 6)[0m
+  |     +- Output buffers : 134.33 MB (140,851,200 bytes) [90m(22.39 MB (23,475,200 bytes) x 6)[0m
+  |
+  |  [90mLogical tensor size vs Device footprint:[0m
+  |     +- Input  (logical) : 1.17 MB (1,228,800 bytes)
+  |     +- Output (logical) : 2.69 MB (2,822,400 bytes)
+  |     +- Output (device)  : 22.39 MB (23,475,200 bytes) [1;33m(includes scratch memory)[0m
+  +- [1mInputs:[0m
+  |  +- [1;36mimages[0m[90m {shape: [1, 640, 640, 3], dtype: uint8, size: 1.17 MB (1,228,800 bytes)}[0m[90m [layout: PRE_IM2COL][0m
+  +- [1mOutputs:[0m
+     +- [1;36m/model.23/one2one_cv2.0/one2one_cv2.0.2/Conv_output_0[0m[90m {shape: [1, 4, 80, 80], dtype: float32, size: 100.00 KB (102,400 bytes)}[0m[90m [layout: ALIGNED, transpose: CHANNEL_LAST_TO_FIRST][0m
+     +- [1;36m/model.23/one2one_cv2.1/one2one_cv2.1.2/Conv_output_0[0m[90m {shape: [1, 4, 40, 40], dtype: float32, size: 25.00 KB (25,600 bytes)}[0m[90m [layout: ALIGNED, transpose: CHANNEL_LAST_TO_FIRST][0m
+     +- [1;36m/model.23/one2one_cv3.0/one2one_cv3.0.2/Conv_output_0[0m[90m {shape: [1, 80, 80, 80], dtype: float32, size: 1.95 MB (2,048,000 bytes)}[0m[90m [layout: ALIGNED, transpose: CHANNEL_LAST_TO_FIRST][0m
+     +- [1;36m/model.23/one2one_cv3.1/one2one_cv3.1.2/Conv_output_0[0m[90m {shape: [1, 80, 40, 40], dtype: float32, size: 500.00 KB (512,000 bytes)}[0m[90m [layout: ALIGNED, transpose: CHANNEL_LAST_TO_FIRST][0m
+     +- [1;36m/model.23/one2one_cv2.2/one2one_cv2.2.2/Conv_output_0[0m[90m {shape: [1, 4, 20, 20], dtype: float32, size: 6.25 KB (6,400 bytes)}[0m[90m [layout: ALIGNED, transpose: CHANNEL_LAST_TO_FIRST][0m
+     +- [1;36m/model.23/one2one_cv3.2/one2one_cv3.2.2/Conv_output_0[0m[90m {shape: [1, 80, 20, 20], dtype: float32, size: 125.00 KB (128,000 bytes)}[0m[90m [layout: ALIGNED, transpose: CHANNEL_LAST_TO_FIRST][0m
+
+[1m[1;34mTask[1][0m: [1;36mcpu_0[0m [1;34m[CPU][0m[1;33m (model output)[0m
+  +- Dependencies: [[1;36mnpu_0[0m] [90m->[0m [1;36mcpu_0[0m [90m->[0m []
+  +- Buffer Usage (Host Memory)
+  |  +- Buffers (x6) : 16.20 MB (16,984,800 bytes)
+  |     +- In: 2.69 MB (2,822,400 bytes), Out: 8.20 KB (8,400 bytes)
+  +- [1mInputs:[0m
+  |  +- [1;36m/model.23/one2one_cv2.0/one2one_cv2.0.2/Conv_output_0[0m[90m {shape: [1, 4, 80, 80], dtype: float32, size: 100.00 KB (102,400 bytes)}[0m
+  |  +- [1;36m/model.23/one2one_cv2.1/one2one_cv2.1.2/Conv_output_0[0m[90m {shape: [1, 4, 40, 40], dtype: float32, size: 25.00 KB (25,600 bytes)}[0m
+  |  +- [1;36m/model.23/one2one_cv2.2/one2one_cv2.2.2/Conv_output_0[0m[90m {shape: [1, 4, 20, 20], dtype: float32, size: 6.25 KB (6,400 bytes)}[0m
+  |  +- [1;36m/model.23/one2one_cv3.0/one2one_cv3.0.2/Conv_output_0[0m[90m {shape: [1, 80, 80, 80], dtype: float32, size: 1.95 MB (2,048,000 bytes)}[0m
+  |  +- [1;36m/model.23/one2one_cv3.1/one2one_cv3.1.2/Conv_output_0[0m[90m {shape: [1, 80, 40, 40], dtype: float32, size: 500.00 KB (512,000 bytes)}[0m
+  |  +- [1;36m/model.23/one2one_cv3.2/one2one_cv3.2.2/Conv_output_0[0m[90m {shape: [1, 80, 20, 20], dtype: float32, size: 125.00 KB (128,000 bytes)}[0m
+  +- [1mOutputs:[0m
+     +- [1;36m/model.23/TopK_output_0[0m[90m {shape: [1, 300], dtype: float32, size: 1.17 KB (1,200 bytes)}[0m
+     +- [1;36moutput0[0m[90m {shape: [1, 300, 6], dtype: float32, size: 7.03 KB (7,200 bytes)}[0m

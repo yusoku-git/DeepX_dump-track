@@ -1,0 +1,121 @@
+{
+  "total": {
+    "ours": 29,
+    "dx_app": 27,
+    "matched_iou_0.9": 27
+  },
+  "images": [
+    {
+      "image": "sample_crowd.jpg",
+      "ours": 8,
+      "dx_app": 8,
+      "matched_iou_0.9": 8,
+      "min_iou": 0.996
+    },
+    {
+      "image": "sample_dark_room.jpg",
+      "ours": 1,
+      "dx_app": 1,
+      "matched_iou_0.9": 1,
+      "min_iou": 1.0
+    },
+    {
+      "image": "sample_denoising.jpg",
+      "ours": 1,
+      "dx_app": 1,
+      "matched_iou_0.9": 1,
+      "min_iou": 1.0
+    },
+    {
+      "image": "sample_dog.jpg",
+      "ours": 0,
+      "dx_app": 0,
+      "matched_iou_0.9": 0,
+      "min_iou": null
+    },
+    {
+      "image": "sample_face.jpg",
+      "ours": 5,
+      "dx_app": 5,
+      "matched_iou_0.9": 5,
+      "min_iou": 0.999
+    },
+    {
+      "image": "sample_face_a1.jpg",
+      "ours": 1,
+      "dx_app": 1,
+      "matched_iou_0.9": 1,
+      "min_iou": 1.0
+    },
+    {
+      "image": "sample_face_a2.jpg",
+      "ours": 1,
+      "dx_app": 1,
+      "matched_iou_0.9": 1,
+      "min_iou": 1.0
+    },
+    {
+      "image": "sample_face_b.jpg",
+      "ours": 1,
+      "dx_app": 1,
+      "matched_iou_0.9": 1,
+      "min_iou": 1.0
+    },
+    {
+      "image": "sample_hand.jpg",
+      "ours": 1,
+      "dx_app": 1,
+      "matched_iou_0.9": 1,
+      "min_iou": 1.0
+    },
+    {
+      "image": "sample_horse.jpg",
+      "ours": 0,
+      "dx_app": 0,
+      "matched_iou_0.9": 0,
+      "min_iou": null
+    },
+    {
+      "image": "sample_kitchen.jpg",
+      "ours": 2,
+      "dx_app": 2,
+      "matched_iou_0.9": 2,
+      "min_iou": 1.0
+    },
+    {
+      "image": "sample_lowlight.jpg",
+      "ours": 0,
+      "dx_app": 0,
+      "matched_iou_0.9": 0,
+      "min_iou": null
+    },
+    {
+      "image": "sample_parking.jpg",
+      "ours": 0,
+      "dx_app": 0,
+      "matched_iou_0.9": 0,
+      "min_iou": null
+    },
+    {
+      "image": "sample_people.jpg",
+      "ours": 2,
+      "dx_app": 2,
+      "matched_iou_0.9": 2,
+      "min_iou": 1.0
+    },
+    {
+      "image": "sample_street.jpg",
+      "ours": 0,
+      "dx_app": 0,
+      "matched_iou_0.9": 0,
+      "min_iou": null
+    },
+    {
+      "image": "trace_input.png",
+      "ours": 6,
+      "dx_app": 4,
+      "matched_iou_0.9": 4,
+      "min_iou": 0.642
+    }
+  ]
+}

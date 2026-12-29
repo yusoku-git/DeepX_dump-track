@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>무단투기 감시</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; display: flex; background: #14171c; color: #eef0f3; font: 16px/1.5 sans-serif; overflow: hidden; }
+  main { position: relative; flex: 1; min-width: 0; background: #000; }
+  #cam { width: 100%; height: 100vh; object-fit: contain; display: block; }
+  #banner { position: absolute; left: 0; right: 0; top: 0; padding: 14px 20px; background: #c62828; font-size: 28px; font-weight: 700; text-align: center; display: none; }
+  body.alert #banner { display: block; }
+  body.alert main::after { content: ''; position: absolute; inset: 0; border: 8px solid #c62828; pointer-events: none; }
+  aside { width: 340px; padding: 20px; overflow-y: scroll; }
+  h1 { font-size: 22px; margin: 0; }
+  h2 { font-size: 15px; margin: 18px 0 6px; color: #9aa4b1; font-weight: 400; }
+  #trial { height: 84px; margin: 10px 0; padding: 8px 12px; border: 2px solid #2b313a; border-radius: 6px; overflow: hidden; white-space: nowrap; }
+  #trialname { font-size: 24px; font-weight: 700; line-height: 34px; color: #9aa4b1; }
+  #trialinfo { line-height: 26px; }
+  #trial.on { border-color: #ff3b3b; }
+  #trial.on #trialname, #trial.on #trialinfo { color: #ff3b3b; }
+  #trials button, #reset { display: block; width: 100%; height: 46px; margin: 0 0 8px; text-align: left; white-space: nowrap; }
+  #trials button.on { background: #c62828; }
+  #state { font-size: 20px; font-weight: 700; margin: 16px 0 0; padding-top: 12px; border-top: 1px solid #2b313a; }
+  .dim { color: #9aa4b1; font-size: 14px; }
+  .item { padding: 6px 0; border-bottom: 1px solid #2b313a; font-variant-numeric: tabular-nums; }
+  .bar { height: 6px; background: #2b313a; border-radius: 3px; margin-top: 4px; overflow: hidden; }
+  .bar div { height: 100%; background: #ffa000; }
+  .HELD { color: #6fdc8c; } .LEFT { color: #ffb74d; } .ALERT { color: #ff7b7b; } .BACKGROUND { color: #9aa4b1; }
+  #events img { width: 100%; border-radius: 6px; display: block; }
+  #events a { display: block; color: inherit; text-decoration: none; margin-bottom: 10px; }
+  button { font: inherit; color: inherit; background: #2b313a; border: 0; border-radius: 6px; padding: 8px 10px; margin: 0 4px 6px 0; cursor: pointer; }
+  button:focus-visible { outline: 2px solid #6fdc8c; }
+  @media (max-width: 800px) { body { flex-direction: column; } main { flex: none; } #cam { height: auto; } aside { width: 100%; flex: 1; } }
+</style>
+</head>
+<body>
+<main><img id="cam" src="/stream" alt="카메라 화면"><div id="banner">무단투기 의심</div></main>
+<aside>
+  <h1>무단투기 감시</h1>
+  <div class="dim"><span id="fps">0</span> FPS · 사람 <span id="people">0</span>명 (뒤쪽 <span id="seated">0</span>명 무시)</div>
+  <div id="trial"><div id="trialname">시험 대기</div><div id="trialinfo"></div></div>
+  <div id="trials"></div>
+  <button id="reset">지금 물건을 배경으로 (b)</button>
+  <div id="state">준비 중</div>
+  <h2>보이는 물건</h2>
+  <div id="items"></div>
+  <h2>최근 기록 (왼쪽: 두고 간 순간, 오른쪽: 현재)</h2>
+  <div id="events" class="dim">아직 없음</div>
+  <p class="dim">b 배경 다시 지정 · q 종료</p>
+</aside>
+<script>
+const $ = id => document.getElementById(id);
+const post = path => fetch(path, { method: 'POST' }).catch(() => {});
+const NAMES = { backpack: '배낭', handbag: '손가방', suitcase: '여행 가방', bottle: '병', cup: '컵' };
+const STATES = { BACKGROUND: '원래 있던 것', HELD: '사람이 곁에 있음', LEFT: '혼자 남음', ALERT: '무단투기 의심' };
+const TRIALS = { dump: '버리고 가기', pass: '그냥 지나가기', retake: '다시 가져가기' };
+let seenAlert = null, alertUntil = 0, shownEvents = '', audio = null;
+
+for (const k in TRIALS) {
+  const b = document.createElement('button');
+  b.id = 't-' + k;
+  b.onclick = () => { post('/trial/' + k); b.blur(); };
+  $('trials').append(b);
+}
+
+function beep() {
+  try {
+    audio = audio || new AudioContext();
+    audio.resume();
+    [0, .25, .5].forEach(t => {
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.frequency.value = 880; g.gain.value = .15;
+      o.connect(g).connect(audio.destination);
+      o.start(audio.currentTime + t); o.stop(audio.currentTime + t + .15);
+    });
+  } catch (e) {}
+}
+
+function label(s) {
+  if (s.items.some(i => i.state === 'ALERT')) return '무단투기 의심';
+  if (s.items.some(i => i.state === 'LEFT')) return '물건이 혼자 남음';
+  return '감시 중';
+}
+
+async function poll() {
+  try {
+    const s = await (await fetch('/state')).json();
+    $('fps').textContent = s.fps;
+    $('people').textContent = s.people;
+    $('seated').textContent = s.seated;
+    $('state').textContent = label(s);
+    $('items').innerHTML = s.items.map(i => `<div class="item ${i.state}">${NAMES[i.label] || i.label} · ${STATES[i.state]}` +
+      (i.state === 'LEFT' ? ` ${i.alone.toFixed(1)}초<div class="bar"><div style="width:${Math.min(100, i.alone / s.alone_seconds * 100)}%"></div></div>` : '') +
+      '</div>').join('') || '<span class="dim">없음</span>';
+    $('trial').classList.toggle('on', !!s.trial);
+    $('trialname').textContent = s.trial ? s.trial.name : '시험 대기';
+    $('trialinfo').textContent = s.trial ? (s.trial.ready ? `${s.trial.left.toFixed(1)}초 뒤 시작` : `시험 중 · ${s.trial.left.toFixed(1)}초 남음`)
+      : s.trial_message ? '지난 결과 · ' + s.trial_message : '버튼을 눌러 시작하세요';
+    for (const k in TRIALS) {
+      $('t-' + k).textContent = `${TRIALS[k]}  (성공 ${s.counts[k][0]} / ${s.counts[k][1]}회)`;
+      $('t-' + k).classList.toggle('on', !!s.trial && s.trial.name === TRIALS[k]);
+    }
+    const key = s.events.map(e => e.image).join();
+    if (key !== shownEvents) {
+      shownEvents = key;
+      $('events').innerHTML = s.events.map(e => `<a href="/event/${e.image}" target="_blank"><img src="/event/${e.image}" alt="증거 사진">` +
+        `${e.time.slice(11)} ${NAMES[e.item] || e.item}</a>`).join('');
+    }
+    if (seenAlert === null) seenAlert = s.alert_id;
+    if (s.alert_id !== seenAlert) { seenAlert = s.alert_id; alertUntil = Date.now() + 6000; beep(); }
+    document.body.classList.toggle('alert', Date.now() < alertUntil);
+  } catch (e) { $('state').textContent = '앱과 연결이 끊겼습니다'; }
+  setTimeout(poll, 150);
+}
+
+$('reset').onclick = () => { post('/reset'); $('reset').blur(); };
+document.addEventListener('keydown', e => {
+  if (e.repeat || e.ctrlKey || e.metaKey) return;
+  if (e.code === 'KeyB') post('/reset');
+  if (e.code === 'KeyQ') post('/quit');
+});
+poll();
+</script>
+</body>
+</html>

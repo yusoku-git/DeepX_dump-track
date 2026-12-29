@@ -1,0 +1,19 @@
+{
+  "person_score": 0.35,
+  "item_score": 0.30,
+  "item_classes": {"24": "backpack", "26": "handbag", "28": "suitcase", "39": "bottle", "41": "cup"},
+  "alone_seconds": 5.0,
+  "near_ratio": 0.15,
+  "owner_depth": 0.15,
+  "owner_size": 0.6,
+  "origin_ratio": 1.0,
+  "origin_seconds": 3.0,
+  "move_ratio": 0.5,
+  "fixed_ratio": 0.35,
+  "learn_seconds": 2.0,
+  "seated_iou": 0.45,
+  "seated_memory_seconds": 30.0,
+  "lost_seconds": 4.0,
+  "vacated_seconds": 3.0,
+  "background_memory_seconds": 60.0
+}

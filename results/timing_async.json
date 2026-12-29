@@ -1,0 +1,29 @@
+{
+  "frames": 300,
+  "warmup_skipped": 30,
+  "unit": "ms",
+  "in_flight": 3,
+  "app_fps": 30.09,
+  "stages": {
+    "preprocess": {
+      "mean": 2.54,
+      "p95": 3.21
+    },
+    "inference": {
+      "mean": 47.19,
+      "p95": 56.32
+    },
+    "rule": {
+      "mean": 0.72,
+      "p95": 1.45
+    },
+    "draw_encode": {
+      "mean": 13.92,
+      "p95": 25.58
+    },
+    "total": {
+      "mean": 64.37,
+      "p95": 78.62
+    }
+  }
+}

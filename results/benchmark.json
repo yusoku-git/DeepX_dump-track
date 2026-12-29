@@ -1,0 +1,52 @@
+{
+  "frames": 150,
+  "repeats": 3,
+  "measured": "inference only, preprocessing excluded",
+  "fps": {
+    "sync": {
+      "median": 17.7,
+      "runs": [
+        17.6,
+        17.7,
+        18.5
+      ],
+      "same_output_as_sync": true
+    },
+    "async_2": {
+      "median": 39.6,
+      "runs": [
+        39.8,
+        39.6,
+        37.8
+      ],
+      "same_output_as_sync": true
+    },
+    "async_3": {
+      "median": 60.2,
+      "runs": [
+        63.6,
+        60.2,
+        59.5
+      ],
+      "same_output_as_sync": true
+    },
+    "async_4": {
+      "median": 76.0,
+      "runs": [
+        76.0,
+        76.0,
+        74.0
+      ],
+      "same_output_as_sync": true
+    },
+    "async_6": {
+      "median": 110.4,
+      "runs": [
+        109.2,
+        110.4,
+        114.1
+      ],
+      "same_output_as_sync": true
+    }
+  }
+}
